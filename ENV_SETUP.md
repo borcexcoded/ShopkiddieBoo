@@ -40,20 +40,17 @@ POSTGRES_DATABASE=kiddieboo
 - Use Supabase's hosted database (easiest)
 - Run PostgreSQL locally with Docker: `docker run --name postgres -e POSTGRES_PASSWORD=password -d postgres`
 
-### Stripe Configuration
+### Paystack Configuration
 ```
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_key
-STRIPE_SECRET_KEY=sk_test_your_key
-STRIPE_MCP_KEY=your_mcp_key
-STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+PAYSTACK_SECRET_KEY=sk_test_your_key
 ```
 
 **How to get these:**
-1. Go to [stripe.com](https://stripe.com)
+1. Go to [paystack.com](https://paystack.com)
 2. Create a test account or sign in
-3. Go to Developers > API Keys
-4. Copy the publishable and secret test keys
-5. For webhooks, use the test secret from Webhook Endpoints
+3. Go to Settings > API Keys & Webhooks
+4. Copy the secret test key (use the live secret only in production)
+5. Set the webhook URL to `https://your-domain.com/api/webhooks/paystack`
 
 ### Vercel Blob Storage
 ```
@@ -132,10 +129,10 @@ npm run dev
 - Verify `BLOB_READ_WRITE_TOKEN` is set
 - Check token is still valid in Vercel
 
-### "Stripe checkout not working"
-- Verify both `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` and `STRIPE_SECRET_KEY` are correct
-- Make sure they're both test keys (pk_test_ and sk_test_)
-- For webhook testing, use `stripe listen` CLI
+### "Paystack checkout not working"
+- Verify `PAYSTACK_SECRET_KEY` is correct and restart the app
+- Use a test key for development and a live key only in production
+- Confirm the webhook URL is publicly reachable
 
 ## Local Development Example
 

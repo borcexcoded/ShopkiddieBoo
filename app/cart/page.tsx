@@ -250,7 +250,7 @@ export default function CartPage() {
                     </Link>
                   </Button>
                   <p className="mt-4 text-center text-xs text-muted-foreground">
-                    Secure checkout powered by Stripe
+                    Secure checkout powered by Paystack
                   </p>
                 </div>
               </div>

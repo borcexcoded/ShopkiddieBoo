@@ -18,6 +18,8 @@ type Order = {
   total: number
   tracking_number: string | null
   created_at: string
+  payment_status?: string
+  paystack_reference?: string | null
 }
 
 const statusOptions = ["pending", "processing", "shipped", "delivered", "cancelled"]
@@ -88,6 +90,9 @@ export function OrdersTab({ orders: initialOrders }: { orders: Order[] }) {
               </div>
               <div className="text-right">
                 <p className="text-lg font-extrabold text-foreground">₵{Number(order.total).toFixed(2)}</p>
+                <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${order.payment_status === "paid" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-700"}`}>
+                  {order.payment_status === "paid" ? "Payment verified" : "Payment pending"}
+                </span>
               </div>
             </div>
 

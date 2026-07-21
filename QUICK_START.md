@@ -73,9 +73,7 @@ In Vercel project settings, add all variables from `.env.local`:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
-- `STRIPE_PUBLIC_KEY`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
+- `PAYSTACK_SECRET_KEY`
 
 ### Step 4: Deploy
 Click "Deploy" and wait ~5 minutes

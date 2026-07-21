@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { KiddieBookLogo } from "../logo"
 import { Button } from "@/components/ui/button"
@@ -52,6 +52,11 @@ export function AdminDashboard({ products, orders, messages, users, currentUserE
   const [activeTab, setActiveTab] = useState<TabKey>("overview")
   const router = useRouter()
 
+  useEffect(() => {
+    const refresh = window.setInterval(() => router.refresh(), 15000)
+    return () => window.clearInterval(refresh)
+  }, [router])
+
   async function handleLogout() {
     const supabase = createClient()
     await supabase.auth.signOut()
@@ -60,7 +65,9 @@ export function AdminDashboard({ products, orders, messages, users, currentUserE
     router.refresh()
   }
 
-  const revenue = orders.reduce((sum: number, o: any) => sum + Number(o.total), 0)
+  const paidOrders = orders.filter((o: any) => o.payment_status === "paid")
+  const revenue = paidOrders.reduce((sum: number, o: any) => sum + Number(o.total), 0)
+  const itemsSold = paidOrders.reduce((sum: number, o: any) => sum + (Array.isArray(o.items) ? o.items.reduce((n: number, item: any) => n + Number(item.qty || 0), 0) : 0), 0)
 
   return (
     <div className="flex min-h-screen flex-col bg-background lg:flex-row">
@@ -140,7 +147,7 @@ export function AdminDashboard({ products, orders, messages, users, currentUserE
             <h1 className="text-2xl font-extrabold text-foreground">Dashboard</h1>
             <p className="text-sm text-muted-foreground">Welcome to your KiddieBoo admin panel</p>
 
-            <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
               <StatCard icon={Box} label="Products" value={stats.totalProducts} />
               <StatCard icon={ShoppingCart} label="Orders" value={stats.totalOrders} />
               <StatCard icon={Users} label="Users" value={stats.totalUsers} />
@@ -151,6 +158,7 @@ export function AdminDashboard({ products, orders, messages, users, currentUserE
                 value={`₵${revenue.toFixed(2)}`}
                 className="col-span-2 sm:col-span-1"
               />
+              <StatCard icon={ShoppingCart} label="Items sold" value={itemsSold} />
             </div>
 
             <div className="mt-8">

@@ -46,8 +46,7 @@ SUPABASE_JWT_SECRET=your-jwt-secret
 #### c) Update Stripe credentials
 From: https://stripe.com (use test keys!)
 ```
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
-STRIPE_SECRET_KEY=sk_test_...
+PAYSTACK_SECRET_KEY=sk_test_...
 ```
 
 #### d) Database credentials (if using local PostgreSQL)
